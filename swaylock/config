@@ -1,0 +1,5 @@
+color=1d1f21
+font=JetBrains Mono
+indicator-radius=80
+show-failed-attempts
+ignore-empty-password

@@ -1,0 +1,89 @@
+// Waybar configuration matched to ~/.config/polybar/config.ini
+{
+    "layer": "top",
+    "position": "top",
+    "output": "eDP-1",
+    "height": 32,
+    "spacing": 4,
+
+    "modules-left": [
+        "sway/workspaces"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "keyboard-state",
+        "tray",
+        "network",
+        "pulseaudio",
+        "backlight",
+        "battery"
+    ],
+
+    "sway/workspaces": {
+        "all-outputs": true,
+        "format": "{name}",
+        "disable-scroll": true
+    },
+
+    "clock": {
+        "interval": 30,
+        "format": "{:%H:%M}",
+        "format-alt": "{:%Y-%m-%d %H:%M:%S}",
+        "tooltip": false
+    },
+
+    "keyboard-state": {
+        "numlock": false,
+        "capslock": true,
+        "format": "{icon}",
+        "format-icons": {
+            "locked": "CAPS",
+            "unlocked": ""
+        }
+    },
+
+    "tray": {
+        "spacing": 10
+    },
+
+    "network": {
+        "interface-type": "wifi",
+        "interval": 10,
+        "format-wifi": "<span color=\"#F0C674\">WIFI</span> {essid} {signalStrength}%",
+        "format-disconnected": "<span color=\"#F0C674\">WIFI</span> <span color=\"#707880\">down</span>",
+        "tooltip-format": "{ifname}: {ipaddr}",
+        "format-linked": "<span color=\"#F0C674\">WIFI</span> <span color=\"#707880\">down</span>"
+    },
+
+    "pulseaudio": {
+        "use-ui-max": false,
+        "format": "<span color=\"#F0C674\">VOL</span> {volume}%",
+        "format-muted": "<span color=\"#F0C674\">VOL</span> <span color=\"#707880\">muted</span>",
+        "on-click-right": "pavucontrol",
+        "scroll-step": 1
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "enable-scroll": true,
+        "format": "<span color=\"#F0C674\">BRI</span> {percent}%"
+    },
+
+    "battery": {
+        "bat": "BAT1",
+        "adapter": "ACAD",
+        "full-at": 98,
+        "states": {
+            "warning": 15,
+            "critical": 10
+        },
+        "format": "<span color=\"#F0C674\">BAT</span> {capacity}%",
+        "format-charging": "<span color=\"#8ABEB7\">CHG</span> {capacity}%",
+        "format-full": "<span color=\"#8ABEB7\">FULL</span>",
+        "format-warning": "<span color=\"#A54242\">LOW</span> {capacity}%",
+        "format-critical": "<span color=\"#A54242\">LOW</span> {capacity}%",
+        "tooltip": true
+    }
+}

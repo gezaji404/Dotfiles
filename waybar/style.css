@@ -1,0 +1,97 @@
+/* Tokyo Night is out; this follows the active Polybar palette. */
+* {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12pt;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #282A2E;
+    color: #C5C8C6;
+    border: 0;
+    border-radius: 6px;
+}
+
+#workspaces {
+    margin: 0;
+    padding: 0;
+}
+
+#workspaces button {
+    padding: 0 4px;
+    margin: 0 2px;
+    color: #C5C8C6;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#workspaces button:hover {
+    background: #373B41;
+    box-shadow: none;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    color: #C5C8C6;
+    background: #373B41;
+    border-bottom: 2px solid #F0C674;
+}
+
+#workspaces button.visible {
+    background: #373B41;
+}
+
+#workspaces button.urgent {
+    color: #C5C8C6;
+    background: #A54242;
+}
+
+#clock {
+    color: #F0C674;
+    padding: 0 8px;
+}
+
+#keyboard-state,
+#tray,
+#network,
+#pulseaudio,
+#backlight,
+#battery {
+    padding: 0 6px;
+    color: #C5C8C6;
+}
+
+#keyboard-state label.locked {
+    color: #8ABEB7;
+}
+
+#tray {
+    padding: 0 4px;
+}
+
+#network.disconnected,
+#battery.critical:not(.charging) {
+    color: #A54242;
+}
+
+#battery.warning:not(.charging) {
+    color: #F0C674;
+}
+
+#battery.charging,
+#battery.plugged,
+#battery.full {
+    color: #8ABEB7;
+}
+
+tooltip {
+    background: #282A2E;
+    border: 1px solid #373B41;
+    border-radius: 6px;
+}
+
+tooltip label {
+    color: #C5C8C6;
+}
