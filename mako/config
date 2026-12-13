@@ -7,6 +7,7 @@ border-size=2
 border-radius=4
 default-timeout=5000
 max-visible=3
+progress-color=over #5588aaff
 
 background-color=#1e1e2e
 text-color=#cdd6f4

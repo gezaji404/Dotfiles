@@ -9,7 +9,9 @@ set $dell HDMI-A-1
 output $laptop mode 1366x768 position 0 0
 output $dell mode 1920x1080 position 1366 0
 
-output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
+output $dell bg /usr/share/backgrounds/archlinux/anime-girl.png fill
+output $laptop bg /usr/share/backgrounds/archlinux/prank.jpg fill
+# output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1923x1080.png fill
 
 workspace 1 output $laptop
 workspace 2 output $dell
@@ -215,10 +217,10 @@ bindsym $mod+r mode "resize"
 # Utilities:
 #
     # Special keys to adjust volume via PulseAudio
-    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
-    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
-    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
-    bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+    bindsym --locked XF86AudioMute exec ~/.config/sway/scripts/volume.sh mute
+    bindsym --locked XF86AudioLowerVolume exec ~/.config/sway/scripts/volume.sh down
+    bindsym --locked XF86AudioRaiseVolume exec ~/.config/sway/scripts/volume.sh up
+    bindsym --locked XF86AudioMicMute exec ~/.config/sway/scripts/volume.sh micmute
 
     # Special keys to control media via playerctl
     bindsym --locked XF86AudioPlay exec playerctl play-pause
@@ -228,14 +230,17 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86AudioStop exec playerctl stop
 
     # Special keys to adjust brightness via brightnessctl
-    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
-    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+    bindsym --locked XF86MonBrightnessDown exec ~/.config/sway/scripts/brightness.sh down
+    bindsym --locked XF86MonBrightnessUp exec ~/.config/sway/scripts/brightness.sh up
 
     # Special key to take a screenshot with grim
     bindsym Print exec grim
-
 #
 # Status Bar:
 #
 # Read `man 5 sway-bar` for more information about this section.
 include /etc/sway/config.d/*
+
+# disable touchscreen
+input type:touch events disabled
+font pango:JetBrains Mono 12
