@@ -76,7 +76,7 @@
         "adapter": "ACAD",
         "full-at": 98,
         "states": {
-            "warning": 15,
+            "warning": 20,
             "critical": 10
         },
         "format": "<span color=\"#F0C674\">BAT</span> {capacity}%",
