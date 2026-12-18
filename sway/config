@@ -58,6 +58,9 @@ exec swayidle -w \
     before-sleep 'swaylock -f' \
     lock 'swaylock -f'
 
+# for the lock inhibitor,idler mode
+bindsym $mod+Mod1+l exec ~/.config/sway/idle-toggle.sh
+
 ### Input configuration
 #
 # Example configuration:
